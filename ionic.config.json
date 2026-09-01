@@ -1,0 +1,8 @@
+{
+  "name": "pgpbl-ionic",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular",
+  "id": "4e38ca6d"
+}
