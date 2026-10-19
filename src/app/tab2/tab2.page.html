@@ -1,17 +1,158 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-title>
-      Tab 2
+      Schedule
     </ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 2</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <ion-accordion-group>
+    <ion-accordion value="first">
+      <ion-item slot="header" color="light">
+        <ion-label>Monday</ion-label>
+      </ion-item>
+      <div class="ion-padding" slot="content">
 
-  <app-explore-container name="Tab 2 page"></app-explore-container>
+        <ion-card color="secondary">
+          <ion-card-header>
+            <ion-card-title>Asisten IUT</ion-card-title>
+            <ion-card-subtitle>07.00 AM - 09.00 AM</ion-card-subtitle>
+          </ion-card-header>
+
+          <ion-card-content>Lab. Penginderaan Jauh B</ion-card-content>
+        </ion-card>
+
+        <ion-card color="light">
+          <ion-card-header>
+            <ion-card-title>Agama Islam</ion-card-title>
+            <ion-card-subtitle>09.00 AM - 10.40 AM</ion-card-subtitle>
+          </ion-card-header>
+
+          <ion-card-content> Filsafat (C 203) </ion-card-content>
+        </ion-card>
+
+        <ion-card color="secondary">
+          <ion-card-header>
+            <ion-card-title>Pancasila</ion-card-title>
+            <ion-card-subtitle>11.15 AM - 12.55 PM</ion-card-subtitle>
+          </ion-card-header>
+
+          <ion-card-content>Filsafat (C 203)</ion-card-content>
+        </ion-card>
+
+        <ion-card color="light">
+          <ion-card-header>
+            <ion-card-title>Kewarganegaraan</ion-card-title>
+            <ion-card-subtitle>01.00 PM - 02.40 PM</ion-card-subtitle>
+          </ion-card-header>
+
+          <ion-card-content> Filsafat (C 205) </ion-card-content>
+        </ion-card>
+
+      </div>
+    </ion-accordion>
+
+    <ion-accordion value="second">
+      <ion-item slot="header" color="light">
+        <ion-label>Tuesday</ion-label>
+      </ion-item>
+      <div class="ion-padding" slot="content">
+
+        <ion-card color="secondary">
+          <ion-card-header>
+            <ion-card-title>Praktikum PGPBL</ion-card-title>
+            <ion-card-subtitle>11.00 AM - 01.00 PM</ion-card-subtitle>
+          </ion-card-header>
+
+          <ion-card-content>Lab. Sistem Informasi Geografis B</ion-card-content>
+        </ion-card>
+      </div>
+    </ion-accordion>
+
+    <ion-accordion value="third">
+      <ion-item slot="header" color="light">
+        <ion-label>Wednesday</ion-label>
+      </ion-item>
+      <div class="ion-padding" slot="content">
+        <ion-card color="secondary">
+          <ion-card-header>
+            <ion-card-title>Ide Kreatif Kewirausahaan</ion-card-title>
+            <ion-card-subtitle>11.10 AM - 12.50 PM</ion-card-subtitle>
+          </ion-card-header>
+
+          <ion-card-content>Hall Perpustakaan</ion-card-content>
+        </ion-card>
+
+        <ion-card color="light">
+          <ion-card-header>
+            <ion-card-title>Praktikum SDGL</ion-card-title>
+            <ion-card-subtitle>01.00 PM - 04.50 PM</ion-card-subtitle>
+          </ion-card-header>
+
+          <ion-card-content>Lab. Sistem Informasi Geografis B</ion-card-content>
+        </ion-card>
+      </div>
+    </ion-accordion>
+
+    <ion-accordion value="fourth">
+      <ion-item slot="header" color="light">
+        <ion-label>Thursday</ion-label>
+      </ion-item>
+      <div class="ion-padding" slot="content">
+        <ion-card color="secondary">
+          <ion-card-header>
+            <ion-card-title>Metopen</ion-card-title>
+            <ion-card-subtitle>11.10 AM - 12.50 PM</ion-card-subtitle>
+          </ion-card-header>
+
+          <ion-card-content>Hall Perpustakaan</ion-card-content>
+        </ion-card>
+
+        <ion-card color="light">
+          <ion-card-header>
+            <ion-card-title>Praktikum PPK</ion-card-title>
+            <ion-card-subtitle>01.00 PM - 03.00 PM</ion-card-subtitle>
+          </ion-card-header>
+
+          <ion-card-content>Lab. Penginderaan Jauh B</ion-card-content>
+        </ion-card>
+      </div>
+    </ion-accordion>
+
+    <ion-accordion value="fifth">
+      <ion-item slot="header" color="light">
+        <ion-label>Friday</ion-label>
+      </ion-item>
+      <div class="ion-padding" slot="content">
+        <ion-card color="secondary">
+          <ion-card-header>
+            <ion-card-title>Bahasa Indonesia</ion-card-title>
+            <ion-card-subtitle>07.15 AM - 08.55 AM</ion-card-subtitle>
+          </ion-card-header>
+
+          <ion-card-content>FIB Poerbatjaraka 203</ion-card-content>
+        </ion-card>
+
+        <ion-card color="light">
+          <ion-card-header>
+            <ion-card-title>Asisten Kartografi</ion-card-title>
+            <ion-card-subtitle>09.00 AM - 11.15 AM</ion-card-subtitle>
+          </ion-card-header>
+
+          <ion-card-content>Lab. Penginderaan Jauh B</ion-card-content>
+        </ion-card>
+
+        <ion-card color="secondary">
+          <ion-card-header>
+            <ion-card-title>Praktikum SDA</ion-card-title>
+            <ion-card-subtitle>01.00 PM - 03.00 PM</ion-card-subtitle>
+          </ion-card-header>
+
+          <ion-card-content>Lab. Penginderaan Jauh B</ion-card-content>
+        </ion-card>
+      </div>
+    </ion-accordion>
+
+  </ion-accordion-group>
 </ion-content>

@@ -1,17 +1,31 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-title>
-      Tab 3
+      Add Course
     </ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 3</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <ion-card>
 
-  <app-explore-container name="Tab 3 page"></app-explore-container>
+    <ion-card-content>
+      <ion-list>
+        <ion-item>
+          <ion-input label="Course" placeholder="Enter course name"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-input label="Time" placeholder="Enter course time"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-input label="Class" placeholder="Enter course class location"></ion-input>
+        </ion-item>
+      </ion-list>
+
+      <ion-button>Save</ion-button>
+
+    </ion-card-content>
+  </ion-card>
 </ion-content>
