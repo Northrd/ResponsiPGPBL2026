@@ -100,8 +100,51 @@ export class MapsPage implements OnInit {
           coordinates as L.LatLngExpression
         ).addTo(this.map);
 
-        marker.bindPopup(`<b>${point.name}</b>`);
+        marker.bindPopup(
+          `${point.name}<br>
+  <a href="/editpoint/${key}">Edit</a> |
+  <a href="#" class="delete-link" data-key="${key}">Delete</a>`
+        );
+
+        // Menjalankan fungsi delete ketika popup marker dibuka
+        marker.on('popupopen', () => {
+          const popup = marker.getPopup();
+
+          if (!popup) {
+            return;
+          }
+
+          const deleteLink = popup
+            .getElement()
+            ?.querySelector('.delete-link') as HTMLElement | null;
+
+          if (deleteLink) {
+            deleteLink.addEventListener('click', (event) => {
+              event.preventDefault();
+
+              const key = (event.currentTarget as HTMLElement).dataset['key'];
+
+              if (key) {
+                this.deletePoint(key, popup.getLatLng());
+              }
+            });
+          }
+        });
       }
+    }
+  }
+
+  async deletePoint(key: string, latLng: L.LatLng | undefined) {
+    await this.dataService.deletePoint(key);
+
+    if (latLng) {
+      this.map.eachLayer((layer) => {
+        if (layer instanceof L.Marker) {
+          if (layer.getLatLng().equals(latLng)) {
+            this.map.removeLayer(layer);
+          }
+        }
+      });
     }
   }
 }
