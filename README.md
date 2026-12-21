@@ -70,3 +70,11 @@ Pengembangan aplikasi juga mengacu pada dokumentasi resmi teknologi yang digunak
 - OpenStreetMap: [https://www.openstreetmap.org/](https://www.openstreetmap.org/)
 - Nominatim: [https://nominatim.org/release-docs/latest/](https://nominatim.org/release-docs/latest/)
 - OSRM: [https://project-osrm.org/docs/](https://project-osrm.org/docs/)
+
+## 5. Tangkapan layar komponen penting produk
+<img width="450" height="802" alt="image" src="https://github.com/user-attachments/assets/a4565e4c-b0ff-4b0a-8da8-f64dca6d5407" />
+<img width="443" height="797" alt="image" src="https://github.com/user-attachments/assets/cc8202cb-0ea7-4a77-a57f-022cbceab78f" />
+<img width="452" height="806" alt="image" src="https://github.com/user-attachments/assets/9cbb4f98-a2b1-41de-94e7-79baa6433af6" />
+<img width="453" height="805" alt="image" src="https://github.com/user-attachments/assets/9fc8efae-331d-4e2c-9160-42b4420371d8" />
+<img width="456" height="802" alt="image" src="https://github.com/user-attachments/assets/e0def956-11f4-41fa-a396-0db9fddeb12d" />
+<img width="457" height="805" alt="image" src="https://github.com/user-attachments/assets/98d1dd08-0aab-4d87-83a2-8db0f212a52f" />
