@@ -1,0 +1,190 @@
+<ion-header class="warunk-header ion-no-border">
+  <ion-toolbar>
+    <ion-title>Profil Saya</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="openEditProfile()">
+        <i class="fa-solid fa-gear gear-ico"></i>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="profile-content">
+  <div class="profile-container">
+    <!-- Main Profile Card (seperti desain layar 1) -->
+    <div class="profile-hero-card">
+      <div class="hero-top" (click)="openEditProfile()">
+        <div class="avatar">{{ initials }}</div>
+        <div class="hero-meta">
+          <h2>{{ user?.nama || 'Pelanggan Warunk' }}</h2>
+          <p class="role">{{ user?.role || 'Mitra Setia' }}</p>
+        </div>
+        <i class="fa-solid fa-chevron-right arrow"></i>
+      </div>
+    </div>
+
+    <!-- Data Identitas Pengguna (sesuai registrasi: nama, email, no telp, NIK) -->
+    <div class="info-card">
+      <div class="info-head">
+        <span>Data Akun Terdaftar</span>
+        <button (click)="openEditProfile()"><i class="fa-solid fa-pen"></i> Edit</button>
+      </div>
+      <div class="info-row">
+        <i class="fa-regular fa-user"></i>
+        <div>
+          <small>Nama Lengkap</small>
+          <strong>{{ user?.nama || '-' }}</strong>
+        </div>
+      </div>
+      <div class="info-row">
+        <i class="fa-regular fa-envelope"></i>
+        <div class="info-details">
+          <small>Email</small>
+          <strong class="email-value">
+            {{ user?.email || '-' }}
+          </strong>
+        </div>
+      </div>
+      <div class="info-row">
+        <i class="fa-solid fa-phone"></i>
+        <div>
+          <small>Nomor Telepon</small>
+          <strong>{{ user?.phone || '-' }}</strong>
+        </div>
+      </div>
+      <div class="info-row">
+        <i class="fa-regular fa-id-card"></i>
+        <div>
+          <small>NIK (Nomor Induk Kependudukan)</small>
+          <strong>{{ maskedNik }}</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu List (seperti layar 1 di gambar) -->
+    <div class="menu-card">
+      <button class="menu-item" (click)="ordersModalOpen = true">
+        <span class="m-ico"><i class="fa-solid fa-clock-rotate-left"></i></span>
+        <span class="m-label">Riwayat Pesanan</span>
+        <span class="m-badge" *ngIf="orders.length > 0">{{ orders.length }}</span>
+        <i class="fa-solid fa-chevron-right chev"></i>
+      </button>
+
+      <button class="menu-item" (click)="openAddressMap()">
+        <span class="m-ico"><i class="fa-solid fa-location-dot"></i></span>
+        <span class="m-label">Alamat Pengiriman</span>
+        <i class="fa-solid fa-chevron-right chev"></i>
+      </button>
+
+      <button class="menu-item" (click)="showPaymentInfo()">
+        <span class="m-ico"><i class="fa-regular fa-credit-card"></i></span>
+        <span class="m-label">Metode Pembayaran</span>
+        <i class="fa-solid fa-chevron-right chev"></i>
+      </button>
+
+      <button class="menu-item" (click)="showVoucherInfo()">
+        <span class="m-ico"><i class="fa-solid fa-ticket"></i></span>
+        <span class="m-label">Voucher Saya</span>
+        <i class="fa-solid fa-chevron-right chev"></i>
+      </button>
+
+      <button class="menu-item" (click)="showHelp()">
+        <span class="m-ico"><i class="fa-regular fa-circle-question"></i></span>
+        <span class="m-label">Bantuan</span>
+        <i class="fa-solid fa-chevron-right chev"></i>
+      </button>
+
+      <button class="menu-item" (click)="openEditProfile()">
+        <span class="m-ico"><i class="fa-solid fa-gear"></i></span>
+        <span class="m-label">Pengaturan Akun</span>
+        <i class="fa-solid fa-chevron-right chev"></i>
+      </button>
+    </div>
+
+    <ion-button expand="block" fill="outline" color="danger" class="logout-btn" (click)="confirmLogout()">
+      <i class="fa-solid fa-right-from-bracket" style="margin-right: 8px;"></i>
+      Keluar dari Akun
+    </ion-button>
+  </div>
+
+  <!-- Modal Riwayat Pesanan -->
+  <ion-modal [isOpen]="ordersModalOpen" (didDismiss)="ordersModalOpen = false" [initialBreakpoint]="0.75"
+    [breakpoints]="[0, 0.75, 0.95]">
+    <ng-template>
+      <ion-header class="warunk-header ion-no-border">
+        <ion-toolbar>
+          <ion-title>Riwayat Pesanan</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="ordersModalOpen = false">Tutup</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="modal-bg">
+        <div class="orders-wrap" *ngIf="orders.length > 0; else noOrders">
+          <div class="order-card" *ngFor="let o of orders">
+            <div class="oc-head">
+              <div>
+                <strong>{{ o.orderNumber }}</strong>
+                <small>{{ o.createdAt | date:'dd MMM yyyy, HH:mm' }}</small>
+              </div>
+              <span class="status-chip" [class.done]="o.status === 'completed'">
+                {{ getStatusLabel(o.status) }}
+              </span>
+            </div>
+            <p class="oc-items">
+              {{ o.items.length }} produk • {{ o.paymentMethod === 'qris' ? 'QRIS (Terverifikasi)' : 'Cash / COD' }}
+            </p>
+            <div class="oc-foot">
+              <span class="total">{{ warunkService.formatRupiah(o.total) }}</span>
+              <button class="track-btn" (click)="trackOrder(o)">
+                <i class="fa-solid fa-route"></i> Lacak di Map
+              </button>
+            </div>
+          </div>
+        </div>
+        <ng-template #noOrders>
+          <div class="warunk-empty">
+            <div class="empty-icon"><i class="fa-solid fa-receipt"></i></div>
+            <h3>Belum ada pesanan</h3>
+            <p>Pesanan yang sudah dibayar akan muncul di sini dan dapat dilacak langsung di peta.</p>
+          </div>
+        </ng-template>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  <!-- Modal Edit Profil -->
+  <ion-modal [isOpen]="editModalOpen" (didDismiss)="editModalOpen = false" [initialBreakpoint]="0.68"
+    [breakpoints]="[0, 0.68, 0.9]">
+    <ng-template>
+      <ion-header class="warunk-header ion-no-border">
+        <ion-toolbar>
+          <ion-title>Edit Data Profil</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="editModalOpen = false">Batal</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="modal-bg">
+        <div class="edit-wrap">
+          <div class="ef-group">
+            <label>Nama Lengkap</label>
+            <ion-input [(ngModel)]="editForm.nama" class="ef-input"></ion-input>
+          </div>
+          <div class="ef-group">
+            <label>Nomor Telepon</label>
+            <ion-input type="tel" [(ngModel)]="editForm.phone" class="ef-input"></ion-input>
+          </div>
+          <div class="ef-group">
+            <label>NIK (16 Digit)</label>
+            <ion-input type="text" maxlength="16" inputmode="numeric" [(ngModel)]="editForm.nik"
+              class="ef-input"></ion-input>
+          </div>
+          <ion-button expand="block" class="warunk-btn" (click)="saveProfile()">
+            Simpan Perubahan
+          </ion-button>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-content>

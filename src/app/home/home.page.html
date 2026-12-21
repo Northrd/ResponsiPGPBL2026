@@ -1,0 +1,168 @@
+<ion-content [fullscreen]="true" class="home-content">
+  <div class="home-container">
+    <!-- Top greeting header -->
+    <header class="home-header">
+      <div class="greet-left">
+        <h1>Halo, {{ firstName }}! <span class="wave">👋</span></h1>
+        <button class="location-btn" (click)="openMapPicker()">
+          <i class="fa-solid fa-location-dot"></i>
+          <span>{{ shortAddress }}</span>
+          <i class="fa-solid fa-chevron-down chev"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Searchbar -->
+    <div class="search-wrap">
+      <ion-searchbar
+        class="warunk-searchbar"
+        placeholder="Cari beras, minyak, sembako..."
+        [(ngModel)]="searchQuery"
+        (keyup.enter)="goToSearch()"
+        (ionClear)="searchQuery = ''"
+        searchIcon="search-outline"
+      ></ion-searchbar>
+    </div>
+
+    <!-- Active Delivery Tracking Banner -->
+    <div class="tracking-banner" *ngIf="activeOrder" (click)="trackActiveOrder()">
+      <div class="tb-icon">
+        <i class="fa-solid fa-motorcycle"></i>
+      </div>
+      <div class="tb-info">
+        <strong>Pesanan {{ activeOrder.orderNumber }} sedang diproses</strong>
+        <span>{{ activeOrder.driver.name }} • Estimasi {{ activeOrder.driver.etaMinutes }} menit</span>
+      </div>
+      <i class="fa-solid fa-chevron-right tb-arrow"></i>
+    </div>
+
+    <!-- Hero Promo Carousel Banner -->
+    <div class="promo-carousel">
+      <div
+        class="promo-card"
+        [style.background]="promoSlides[activeSlide].gradient"
+        (click)="copyVoucher(promoSlides[activeSlide].code)"
+      >
+        <div class="promo-text">
+          <span class="promo-tag">{{ promoSlides[activeSlide].tag }}</span>
+          <h2>{{ promoSlides[activeSlide].title }}</h2>
+          <p class="promo-sub">{{ promoSlides[activeSlide].subtitle }}</p>
+          <span class="promo-chip">
+            <i class="fa-solid fa-ticket"></i> Pakai {{ promoSlides[activeSlide].code }}
+          </span>
+        </div>
+        <div class="promo-art">
+          <div class="art-circle">
+            <i [class]="promoSlides[activeSlide].icon"></i>
+          </div>
+          <div class="art-mini m1"><i class="fa-solid fa-egg"></i></div>
+          <div class="art-mini m2"><i class="fa-solid fa-bottle-droplet"></i></div>
+        </div>
+      </div>
+
+      <div class="carousel-dots">
+        <button
+          *ngFor="let s of promoSlides; let i = index"
+          [class.active]="i === activeSlide"
+          (click)="setSlide(i)"
+          aria-label="Slide promo"
+        ></button>
+      </div>
+    </div>
+
+    <!-- Categories Horizontal Strip -->
+    <section class="section-block">
+      <div class="cat-scroll no-scrollbar">
+        <button
+          class="cat-tile"
+          *ngFor="let cat of categories"
+          (click)="openCategory(cat.id)"
+        >
+          <div class="cat-icon-box" [style.background]="cat.bgColor" [style.color]="cat.color">
+            <i [class]="cat.icon"></i>
+          </div>
+          <span>{{ cat.shortName }}</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Rekomendasi (horizontal scroll seperti desain gambar) -->
+    <section class="section-block">
+      <div class="section-head">
+        <h3>Rekomendasi</h3>
+        <button class="see-all" (click)="openCatalog()">Lihat Semua</button>
+      </div>
+
+      <div class="rec-scroll no-scrollbar">
+        <div class="rec-card" *ngFor="let item of recommendedProducts">
+          <div class="rec-badge" *ngIf="item.badge">{{ item.badge }}</div>
+          <button
+            class="fav-btn"
+            [class.active]="warunkService.isWishlisted(item.id)"
+            (click)="toggleWishlist(item, $event)"
+            aria-label="Favorit"
+          >
+            <i [class]="warunkService.isWishlisted(item.id) ? 'fa-solid fa-heart' : 'fa-regular fa-heart'"></i>
+          </button>
+
+          <div
+            class="product-thumb rec-thumb"
+            [style.background]="item.bgColor"
+            [style.color]="item.accentColor"
+          >
+            <i [class]="item.icon"></i>
+          </div>
+
+          <div class="rec-body">
+            <h4>{{ item.name }}</h4>
+            <p class="unit">{{ item.unit }}</p>
+            <div class="price-row">
+              <div>
+                <div class="price">{{ warunkService.formatRupiah(item.price) }}</div>
+                <div class="strike" *ngIf="item.originalPrice">
+                  {{ warunkService.formatRupiah(item.originalPrice) }}
+                </div>
+              </div>
+              <button class="add-btn" (click)="addToCart(item)" aria-label="Tambah ke keranjang">
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Terlaris Grid 2 Kolom -->
+    <section class="section-block">
+      <div class="section-head">
+        <h3>Paling Laris Hari Ini</h3>
+        <button class="see-all" (click)="openCatalog()">Belanja</button>
+      </div>
+
+      <div class="best-grid">
+        <div class="best-card" *ngFor="let item of bestSellerProducts">
+          <div
+            class="product-thumb best-thumb"
+            [style.background]="item.bgColor"
+            [style.color]="item.accentColor"
+          >
+            <i [class]="item.icon"></i>
+          </div>
+          <div class="best-info">
+            <h4>{{ item.name }}</h4>
+            <div class="meta">
+              <span><i class="fa-solid fa-star"></i> {{ item.rating }}</span>
+              <span>• {{ item.sold }} terjual</span>
+            </div>
+            <div class="price-row">
+              <span class="price">{{ warunkService.formatRupiah(item.price) }}</span>
+              <button class="add-btn sm" (click)="addToCart(item)">
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</ion-content>

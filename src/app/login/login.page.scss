@@ -1,8 +1,150 @@
-.card-section {
-  height: 100%;
+.auth-content {
+  --background: linear-gradient(180deg, #fff3e6 0%, #faf7f2 45%, #faf7f2 100%);
+}
+
+.auth-container {
+  min-height: 100%;
   display: flex;
-  justify-content: center;
-  align-items: center;
   flex-direction: column;
-  background-color: #96cbea;
+  justify-content: center;
+  padding: 28px 18px 32px;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.brand-hero {
+  text-align: center;
+  margin-bottom: 22px;
+
+  .brand-icon {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 12px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #ea6a2f 0%, #cf4c14 100%);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    box-shadow: 0 12px 26px rgba(232, 100, 43, 0.3);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    color: #1f2421;
+  }
+
+  p {
+    margin: 6px auto 0;
+    font-size: 13px;
+    color: #767069;
+    line-height: 1.45;
+    max-width: 300px;
+  }
+}
+
+.auth-card {
+  margin: 0;
+  border-radius: 22px;
+  box-shadow: 0 10px 30px rgba(31, 36, 33, 0.08);
+  border: 1px solid #efe7dc;
+
+  ion-card-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: #1f2421;
+  }
+
+  ion-card-subtitle {
+    font-size: 13px;
+    color: #767069;
+    margin-top: 4px;
+    text-transform: none;
+  }
+}
+
+.field-group {
+  margin-bottom: 14px;
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #463f38;
+    margin-bottom: 6px;
+
+    i {
+      color: #e8642b;
+      font-size: 12px;
+    }
+  }
+}
+
+.input-item {
+  --background: #faf7f2;
+  --border-radius: 12px;
+  --padding-start: 14px;
+  --padding-end: 10px;
+  --inner-padding-end: 0;
+  border: 1.5px solid #e9e0d4;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+.submit-btn {
+  margin-top: 18px;
+}
+
+.btn-icon {
+  margin-right: 8px;
+}
+
+.divider {
+  text-align: center;
+  margin: 18px 0 12px;
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1px;
+    background: #ece3d7;
+  }
+
+  span {
+    position: relative;
+    background: #ffffff;
+    padding: 0 12px;
+    font-size: 12px;
+    color: #8b857e;
+  }
+}
+
+.feature-strip {
+  margin-top: 22px;
+  display: flex;
+  justify-content: space-around;
+  color: #6b635b;
+  font-size: 12px;
+  font-weight: 600;
+
+  div {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  i {
+    color: #e8642b;
+    font-size: 14px;
+  }
 }

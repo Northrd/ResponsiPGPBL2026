@@ -1,0 +1,143 @@
+<ion-header class="warunk-header ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/checkout" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>Pembayaran</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="payment-content">
+  <!-- Stepper langkah 3 -->
+  <div class="warunk-stepper">
+    <div class="step done">
+      <div class="dot"><i class="fa-solid fa-check"></i></div>
+      <span>Keranjang</span>
+    </div>
+    <div class="line done"></div>
+    <div class="step done">
+      <div class="dot"><i class="fa-solid fa-check"></i></div>
+      <span>Pengiriman</span>
+    </div>
+    <div class="line active"></div>
+    <div class="step active">
+      <div class="dot">3</div>
+      <span>Pembayaran</span>
+    </div>
+  </div>
+
+  <div class="pay-container">
+    <!-- Total Tagihan Card (seperti layar 8 di gambar) -->
+    <div class="total-card">
+      <span class="label">Total Tagihan</span>
+      <h1>{{ warunkService.formatRupiah(total) }}</h1>
+      <p class="addr-line">
+        <i class="fa-solid fa-location-dot"></i>
+        {{ address.address }}
+      </p>
+    </div>
+
+    <!-- Pilihan Metode Pembayaran: QRIS atau Cash (COD) -->
+    <h3 class="section-title">Pilih Metode Pembayaran</h3>
+
+    <div class="method-list">
+      <button
+        class="method-card"
+        [class.active]="selectedMethod === 'qris'"
+        (click)="selectMethod('qris')"
+      >
+        <div class="m-icon qris"><i class="fa-solid fa-qrcode"></i></div>
+        <div class="m-text">
+          <strong>QRIS (Instant)</strong>
+          <span>Scan pakai GoPay, OVO, DANA, ShopeePay, Mobile Banking</span>
+        </div>
+        <span class="radio" [class.checked]="selectedMethod === 'qris'"></span>
+      </button>
+
+      <button
+        class="method-card"
+        [class.active]="selectedMethod === 'cash'"
+        (click)="selectMethod('cash')"
+      >
+        <div class="m-icon cash"><i class="fa-solid fa-money-bill-wave"></i></div>
+        <div class="m-text">
+          <strong>Cash / COD</strong>
+          <span>Bayar tunai langsung ke kurir saat sembako tiba</span>
+        </div>
+        <span class="radio" [class.checked]="selectedMethod === 'cash'"></span>
+      </button>
+    </div>
+
+    <!-- Panel Detail QRIS -->
+    <div class="detail-panel" *ngIf="selectedMethod === 'qris'">
+      <div class="dp-head">
+        <div class="qris-brand">
+          <i class="fa-solid fa-qrcode"></i>
+          <strong>QRIS Warunk Kelontong</strong>
+        </div>
+        <span class="timer"><i class="fa-regular fa-clock"></i> {{ formattedTimer }}</span>
+      </div>
+
+      <div class="qr-box">
+        <div class="qr-grid">
+          <div class="qr-row" *ngFor="let row of qrisMatrix">
+            <span class="qr-cell" *ngFor="let cell of row" [class.on]="cell"></span>
+          </div>
+        </div>
+        <p class="qr-ref">Ref: {{ qrisRefCode }}</p>
+      </div>
+
+      <div class="qr-note">
+        <i class="fa-solid fa-shield-check"></i>
+        <span>Scan kode di atas melalui aplikasi e-wallet atau bank Anda, lalu tekan tombol verifikasi di bawah.</span>
+      </div>
+    </div>
+
+    <!-- Panel Detail Cash / COD -->
+    <div class="detail-panel" *ngIf="selectedMethod === 'cash'">
+      <div class="dp-head">
+        <div class="qris-brand cash">
+          <i class="fa-solid fa-hand-holding-dollar"></i>
+          <strong>Konfirmasi Pembayaran Tunai</strong>
+        </div>
+      </div>
+
+      <div class="cash-choices">
+        <button [class.active]="cashChoice === 'pas'" (click)="cashChoice = 'pas'">
+          Uang Pas ({{ warunkService.formatRupiah(total) }})
+        </button>
+        <button [class.active]="cashChoice === 'custom'" (click)="cashChoice = 'custom'">
+          Butuh Kembalian
+        </button>
+      </div>
+
+      <div class="custom-cash" *ngIf="cashChoice === 'custom'">
+        <label>Nominal Uang Anda (Rp)</label>
+        <ion-input
+          type="number"
+          [(ngModel)]="customCashAmount"
+          class="cash-input"
+        ></ion-input>
+        <p class="change-hint">
+          Estimasi kembalian: <strong>{{ warunkService.formatRupiah(cashChange) }}</strong>
+        </p>
+      </div>
+    </div>
+
+    <!-- Mini Breakdown -->
+    <div class="mini-breakdown">
+      <div><span>Subtotal</span><span>{{ warunkService.formatRupiah(subtotal) }}</span></div>
+      <div><span>Ongkir</span><span>{{ shippingFee === 0 ? 'Gratis' : warunkService.formatRupiah(shippingFee) }}</span></div>
+      <div class="disc" *ngIf="discount > 0"><span>Diskon Voucher</span><span>-{{ warunkService.formatRupiah(discount) }}</span></div>
+    </div>
+  </div>
+</ion-content>
+
+<ion-footer class="pay-footer ion-no-border">
+  <div class="pf-inner">
+    <ion-button expand="block" class="warunk-btn" (click)="payAndVerify()">
+      <i [class]="selectedMethod === 'qris' ? 'fa-solid fa-circle-check' : 'fa-solid fa-truck-fast'" style="margin-right: 8px;"></i>
+      {{ selectedMethod === 'qris' ? 'Verifikasi & Bayar Sekarang' : 'Konfirmasi Cash & Kirim' }}
+    </ion-button>
+  </div>
+</ion-footer>

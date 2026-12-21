@@ -1,11 +1,13 @@
 export const environment = {
   production: true,
   firebaseConfig: {
-    apiKey: "AIzaSyBC_feVR8xh6T-G2edma7ay_0noS9EjI0k",
-    authDomain: "pgpbl2026-2f1a7.firebaseapp.com",
-    projectId: "pgpbl2026-2f1a7",
-    storageBucket: "pgpbl2026-2f1a7.firebasestorage.app",
-    messagingSenderId: "664968247725",
-    appId: "1:664968247725:web:f57f4c841324cec5bb4924"
+    apiKey: "AIzaSyD0dtXL9aSyboBKM4mlxfw264QWTLFZ0kM",
+    authDomain: "responsipgpbl2026.firebaseapp.com",
+    projectId: "responsipgpbl2026",
+    storageBucket: "responsipgpbl2026.firebasestorage.app",
+    messagingSenderId: "39031510294",
+    appId: "1:39031510294:web:cf13d5e47aed22ee336c37",
+    measurementId: "G-QFDBJ5Y6D5",
+    databaseURL: "https://responsipgpbl2026-default-rtdb.asia-southeast1.firebasedatabase.app"
   }
 };

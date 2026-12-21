@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { Subscription } from 'rxjs';
+import { WarunkService } from '../warunk.service';
 
 @Component({
   selector: 'app-tabs',
@@ -6,8 +8,26 @@ import { Component } from '@angular/core';
   styleUrls: ['tabs.page.scss'],
   standalone: false,
 })
-export class TabsPage {
+export class TabsPage implements OnInit, OnDestroy {
+  cartCount = 0;
+  wishlistCount = 0;
+  private subs = new Subscription();
+  private warunkService = inject(WarunkService);
 
-  constructor() {}
+  ngOnInit() {
+    this.subs.add(
+      this.warunkService.cart$.subscribe((items) => {
+        this.cartCount = items.reduce((sum, item) => sum + item.quantity, 0);
+      })
+    );
+    this.subs.add(
+      this.warunkService.wishlist$.subscribe((ids) => {
+        this.wishlistCount = ids.length;
+      })
+    );
+  }
 
+  ngOnDestroy() {
+    this.subs.unsubscribe();
+  }
 }

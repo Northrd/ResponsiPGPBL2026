@@ -1,0 +1,48 @@
+<ion-header class="warunk-header ion-no-border">
+  <ion-toolbar>
+    <ion-title>Wishlist Saya (Favorit)</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="wishlist-content">
+  <div class="wishlist-container" *ngIf="products.length > 0; else emptyWish">
+    <div class="wish-card" *ngFor="let item of products">
+      <div
+        class="product-thumb wish-thumb"
+        [style.background]="item.bgColor"
+        [style.color]="item.accentColor"
+      >
+        <i [class]="item.icon"></i>
+      </div>
+
+      <div class="wish-body">
+        <div class="wish-top">
+          <div>
+            <h4>{{ item.name }}</h4>
+            <p class="price">{{ warunkService.formatRupiah(item.price) }}</p>
+            <span class="rating"><i class="fa-solid fa-star"></i> {{ item.rating }} • {{ item.unit }}</span>
+          </div>
+          <button class="heart-btn" (click)="removeWishlist(item)" aria-label="Hapus dari favorit">
+            <i class="fa-solid fa-heart"></i>
+          </button>
+        </div>
+
+        <button class="add-cart-full" (click)="addToCart(item)">
+          <i class="fa-solid fa-cart-plus"></i>
+          Tambah ke Keranjang
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #emptyWish>
+    <div class="warunk-empty">
+      <div class="empty-icon"><i class="fa-regular fa-heart"></i></div>
+      <h3>Wishlist masih kosong</h3>
+      <p>Simpan barang sembako favorit Anda agar lebih cepat ditemukan saat belanja lagi.</p>
+      <ion-button class="warunk-btn" (click)="goToCatalog()">
+        Jelajahi Katalog
+      </ion-button>
+    </div>
+  </ng-template>
+</ion-content>

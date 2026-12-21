@@ -1,0 +1,149 @@
+<ion-header class="warunk-header ion-no-border">
+  <ion-toolbar>
+    <ion-title>Keranjang Belanja ({{ items.length }} Item)</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="cart-content">
+  <div class="cart-container" *ngIf="items.length > 0; else emptyCart">
+    <!-- Select All Bar -->
+    <div class="select-all-bar">
+      <label class="check-wrap" (click)="toggleAll()">
+        <span class="custom-check" [class.checked]="allSelected">
+          <i class="fa-solid fa-check" *ngIf="allSelected"></i>
+        </span>
+        <span>Pilih Semua ({{ selectedCount }}/{{ items.length }})</span>
+      </label>
+      <button class="add-more" (click)="goToCatalog()">
+        <i class="fa-solid fa-plus"></i> Tambah Lagi
+      </button>
+    </div>
+
+    <!-- Cart Item Cards -->
+    <div class="cart-list">
+      <div class="cart-item" *ngFor="let item of items">
+        <button class="check-btn" (click)="toggleItem(item)" aria-label="Pilih item">
+          <span class="custom-check" [class.checked]="item.selected">
+            <i class="fa-solid fa-check" *ngIf="item.selected"></i>
+          </span>
+        </button>
+
+        <div
+          class="product-thumb item-thumb"
+          [style.background]="item.product.bgColor"
+          [style.color]="item.product.accentColor"
+        >
+          <i [class]="item.product.icon"></i>
+        </div>
+
+        <div class="item-body">
+          <div class="item-head">
+            <div>
+              <h4>{{ item.product.name }}</h4>
+              <p class="unit">{{ item.product.unit }}</p>
+            </div>
+            <button class="del-btn" (click)="removeItem(item)" aria-label="Hapus item">
+              <i class="fa-regular fa-trash-can"></i>
+            </button>
+          </div>
+
+          <div class="item-foot">
+            <span class="price">{{ warunkService.formatRupiah(item.product.price * item.quantity) }}</span>
+            <div class="qty-stepper">
+              <button (click)="changeQty(item, -1)" aria-label="Kurangi">
+                <i class="fa-solid fa-minus"></i>
+              </button>
+              <span>{{ item.quantity }}</span>
+              <button class="plus" (click)="changeQty(item, 1)" aria-label="Tambah">
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #emptyCart>
+    <div class="warunk-empty">
+      <div class="empty-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+      <h3>Keranjang masih kosong</h3>
+      <p>Yuk isi kebutuhan dapur dan sembako harian Anda dari katalog Warunk.</p>
+      <ion-button class="warunk-btn" (click)="goToCatalog()">Mulai Belanja</ion-button>
+    </div>
+  </ng-template>
+
+  <!-- Voucher Modal -->
+  <ion-modal [isOpen]="voucherModalOpen" (didDismiss)="voucherModalOpen = false" [initialBreakpoint]="0.62" [breakpoints]="[0, 0.62, 0.85]">
+    <ng-template>
+      <ion-content class="voucher-modal">
+        <div class="vm-wrap">
+          <h3><i class="fa-solid fa-ticket"></i> Pilih Voucher Warunk</h3>
+
+          <div class="vm-input-row">
+            <ion-input
+              placeholder="Masukkan kode voucher..."
+              [(ngModel)]="manualVoucherCode"
+              class="vm-input"
+            ></ion-input>
+            <ion-button class="warunk-btn sm" (click)="applyManualVoucher()">Pakai</ion-button>
+          </div>
+
+          <div class="vm-list">
+            <div
+              class="vm-card"
+              *ngFor="let v of warunkService.vouchers"
+              [class.selected]="selectedVoucher?.code === v.code"
+              (click)="chooseVoucher(v)"
+            >
+              <div class="vm-badge">
+                <i class="fa-solid fa-tag"></i>
+                <span>{{ v.code }}</span>
+              </div>
+              <div class="vm-info">
+                <strong>{{ v.title }}</strong>
+                <p>{{ v.description }}</p>
+              </div>
+              <i class="fa-solid fa-circle-check sel-ico" *ngIf="selectedVoucher?.code === v.code"></i>
+            </div>
+          </div>
+
+          <ion-button
+            *ngIf="selectedVoucher"
+            expand="block"
+            fill="clear"
+            color="danger"
+            (click)="chooseVoucher(null)"
+          >
+            Hapus Voucher Terpasang
+          </ion-button>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-content>
+
+<ion-footer class="cart-footer ion-no-border" *ngIf="items.length > 0">
+  <div class="footer-inner">
+    <div class="summary-row">
+      <span>Subtotal ({{ selectedCount }} produk)</span>
+      <strong>{{ warunkService.formatRupiah(subtotal) }}</strong>
+    </div>
+    <div class="summary-row discount" *ngIf="discountAmount > 0">
+      <span>Diskon Voucher ({{ selectedVoucher?.code }})</span>
+      <strong>-{{ warunkService.formatRupiah(discountAmount) }}</strong>
+    </div>
+
+    <button class="voucher-btn" (click)="voucherModalOpen = true">
+      <div class="left">
+        <i class="fa-solid fa-ticket"></i>
+        <span>{{ selectedVoucher ? 'Voucher aktif: ' + selectedVoucher.code : 'Gunakan voucher promo hemat' }}</span>
+      </div>
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+
+    <ion-button expand="block" class="warunk-btn" (click)="goToCheckout()">
+      Lanjut ke Checkout • {{ warunkService.formatRupiah(estimatedTotal) }}
+    </ion-button>
+  </div>
+</ion-footer>

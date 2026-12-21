@@ -1,1 +1,47 @@
+.warunk-tab-bar {
+  --background: #ffffff;
+  --border: 1px solid #efe7dc;
+  height: 62px;
+  padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0 -4px 16px rgba(31, 36, 33, 0.05);
 
+  ion-tab-button {
+    --color: #9b958e;
+    --color-selected: #e8642b;
+    font-size: 10.5px;
+    font-weight: 600;
+  }
+
+  .tab-fa-icon {
+    font-size: 19px;
+    margin-bottom: 4px;
+  }
+
+  .tab-icon-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tab-badge {
+    position: absolute;
+    top: -6px;
+    right: -12px;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 999px;
+    --background: #e8642b;
+    --color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &.soft {
+      --background: #dc2626;
+    }
+  }
+}

@@ -1,14 +1,123 @@
-<ion-header [translucent]="true">
+<ion-header class="warunk-header ion-no-border">
   <ion-toolbar>
-    <ion-buttons slot="end">
-      <ion-button routerLink="/createpoint">
-        <ion-icon slot="icon-only" name="add-circle-outline"></ion-icon>
+    <ion-buttons slot="start">
+      <ion-back-button [defaultHref]="mode === 'pick' ? returnTo : '/tabs/home'" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ mode === 'pick' ? 'Pilih Lokasi Pengantaran' : 'Lacak Pengiriman' }}</ion-title>
+    <ion-buttons slot="end" *ngIf="mode === 'pick'">
+      <ion-button (click)="useCurrentGps()" [disabled]="locatingGps" aria-label="Lokasi GPS">
+        <ion-spinner *ngIf="locatingGps" name="crescent"></ion-spinner>
+        <i *ngIf="!locatingGps" class="fa-solid fa-crosshairs gps-ico"></i>
       </ion-button>
     </ion-buttons>
-    <ion-title>maps</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <div id="map" style="height: 100%;"></div>
+<ion-content [fullscreen]="true" class="maps-content">
+  <!-- Fullscreen Leaflet Map Container -->
+  <div id="warunk-map"></div>
+
+  <!-- Legend Chip Overlay -->
+  <div class="map-legend">
+    <span><i class="fa-solid fa-store store-c"></i> Warunk</span>
+    <span><i class="fa-solid fa-location-dot dest-c"></i> Tujuan</span>
+    <span *ngIf="mode === 'track'"><i class="fa-solid fa-motorcycle drv-c"></i> Driver</span>
+  </div>
+
+  <!-- Bottom Floating Sheet: MODE PILIH LOKASI -->
+  <div class="bottom-sheet" *ngIf="mode === 'pick'">
+    <div class="sheet-handle"></div>
+    <div class="picker-head">
+      <div class="pin-badge"><i class="fa-solid fa-map-pin"></i></div>
+      <div>
+        <strong>Ketuk peta atau geser pin</strong>
+        <small>Jarak dari Warunk: {{ pickedDistanceKm }} km ({{ pickedLat.toFixed(4) }}, {{ pickedLng.toFixed(4)
+          }})</small>
+      </div>
+    </div>
+
+    <div class="picker-field">
+      <label class="addr-label-row">
+        <span>Alamat Pengantaran</span>
+        <span class="addr-loading" *ngIf="loadingAddress">
+          <ion-spinner name="dots"></ion-spinner> Mengambil alamat...
+        </span>
+      </label>
+      <ion-input [(ngModel)]="pickedAddress" [readonly]="loadingAddress"
+        placeholder="Ketuk peta untuk mengisi alamat otomatis" class="p-input"></ion-input>
+    </div>
+
+    <div class="picker-field">
+      <label>Patokan / Catatan untuk Kurir</label>
+      <ion-textarea [(ngModel)]="pickedNotes" placeholder="Contoh: Rumah pagar hijau, sebelah pos ronda" class="p-input"
+        [autoGrow]="true" rows="2"></ion-textarea>
+    </div>
+
+    <ion-button expand="block" class="warunk-btn" (click)="confirmPickedAddress()">
+      <i class="fa-solid fa-check-circle" style="margin-right: 8px;"></i>
+      Gunakan Alamat Ini
+    </ion-button>
+  </div>
+
+  <!-- Bottom Floating Sheet: MODE TRACKING PENGIRIMAN (seperti layar 7 di gambar) -->
+  <div class="bottom-sheet" *ngIf="mode === 'track' && order">
+    <div class="sheet-handle"></div>
+
+    <div class="track-status-head">
+      <div>
+        <span class="ord-chip">{{ order.orderNumber }} • {{ order.paymentMethod === 'qris' ? 'QRIS Lunas' : 'Cash / COD'
+          }}</span>
+        <h3>{{ statusHeadline }}</h3>
+      </div>
+      <span class="eta-pill" [class.done]="trackingStatus === 'completed'">
+        {{ trackingStatus === 'completed' ? 'Selesai' : etaMinutes + ' Menit' }}
+      </span>
+    </div>
+
+    <!-- Stepper status pengiriman -->
+    <div class="delivery-steps">
+      <div class="ds" [class.active]="trackingStepIndex >= 0">
+        <span class="d-dot"><i class="fa-solid fa-receipt"></i></span>
+        <small>Dikonfirmasi</small>
+      </div>
+      <div class="d-line" [class.active]="trackingStepIndex >= 1"></div>
+      <div class="ds" [class.active]="trackingStepIndex >= 1">
+        <span class="d-dot"><i class="fa-solid fa-box"></i></span>
+        <small>Dikemas</small>
+      </div>
+      <div class="d-line" [class.active]="trackingStepIndex >= 2"></div>
+      <div class="ds" [class.active]="trackingStepIndex >= 2">
+        <span class="d-dot"><i class="fa-solid fa-motorcycle"></i></span>
+        <small>Diantar</small>
+      </div>
+      <div class="d-line" [class.active]="trackingStepIndex >= 3"></div>
+      <div class="ds" [class.active]="trackingStepIndex >= 3">
+        <span class="d-dot"><i class="fa-solid fa-house-circle-check"></i></span>
+        <small>Tiba</small>
+      </div>
+    </div>
+
+    <!-- Driver Card -->
+    <div class="driver-card">
+      <div class="drv-avatar">
+        <i class="fa-solid fa-helmet-safety"></i>
+      </div>
+      <div class="drv-info">
+        <strong>{{ order.driver.name }} • {{ order.driver.vehicle }}</strong>
+        <span>{{ order.driver.plateNumber }} • Total {{ warunkService.formatRupiah(order.total) }}</span>
+      </div>
+      <button class="call-btn" (click)="contactDriver()" aria-label="Hubungi driver">
+        <i class="fa-solid fa-phone"></i>
+      </button>
+    </div>
+
+    <div class="track-actions">
+      <ion-button expand="block" fill="outline" class="warunk-btn-outline" (click)="contactDriver()">
+        <i class="fa-solid fa-phone" style="margin-right: 6px;"></i> Hubungi Driver
+      </ion-button>
+      <ion-button expand="block" class="warunk-btn" (click)="goHome()">
+        Ke Beranda
+      </ion-button>
+    </div>
+  </div>
 </ion-content>

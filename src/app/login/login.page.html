@@ -1,28 +1,68 @@
-<ion-content [fullscreen]="true">
-  <div class="card-section">
-    <ion-card>
+<ion-content [fullscreen]="true" class="auth-content">
+  <div class="auth-container">
+    <div class="brand-hero">
+      <div class="brand-icon">
+        <i class="fa-solid fa-store"></i>
+      </div>
+      <h1>WARUNK</h1>
+      <p>Belanja kebutuhan sembako &amp; grosir warung kelontong lebih hemat dan cepat sampai rumah.</p>
+    </div>
+
+    <ion-card class="auth-card">
       <ion-card-header>
-        <ion-card-title>Login</ion-card-title>
-        <ion-card-subtitle>Use your credentials to login</ion-card-subtitle>
+        <ion-card-title>Masuk ke Akun</ion-card-title>
+        <ion-card-subtitle>Sudah punya akun? Silakan login untuk mulai belanja</ion-card-subtitle>
       </ion-card-header>
 
       <ion-card-content>
-        <ion-item>
-          <ion-input label="Email" labelPlacement="floating" placeholder="Enter your email" type="email" [(ngModel)]="email" ></ion-input>
-        </ion-item>
+        <div class="field-group">
+          <label><i class="fa-regular fa-envelope"></i> Email</label>
+          <ion-item lines="none" class="input-item">
+            <ion-input
+              type="email"
+              placeholder="contoh: budi@email.com"
+              [(ngModel)]="email"
+              autocomplete="email"
+            ></ion-input>
+          </ion-item>
+        </div>
 
-        <ion-item>
-          <ion-input type="password" label="Password" labelPlacement="floating" placeholder="Enter your password" [(ngModel)]="password" >
-          <ion-input-password-toggle slot="end"></ion-input-password-toggle>
-          </ion-input>
-        </ion-item>
+        <div class="field-group">
+          <label><i class="fa-solid fa-lock"></i> Kata Sandi</label>
+          <ion-item lines="none" class="input-item">
+            <ion-input
+              type="password"
+              placeholder="Masukkan kata sandi"
+              [(ngModel)]="password"
+              autocomplete="current-password"
+              (keyup.enter)="login()"
+            >
+              <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+            </ion-input>
+          </ion-item>
+        </div>
 
-        <ion-button expand="block" (click)="login()">Login</ion-button>
-        <ion-button expand="block" fill="clear" routerLink="/register">
-          Create a new account
+        <ion-button expand="block" class="warunk-btn submit-btn" (click)="login()" [disabled]="loading">
+          <ion-spinner *ngIf="loading" name="crescent" slot="start"></ion-spinner>
+          <i *ngIf="!loading" class="fa-solid fa-right-to-bracket btn-icon"></i>
+          {{ loading ? 'Memproses...' : 'Masuk Sekarang' }}
         </ion-button>
 
+        <div class="divider">
+          <span>Belum memiliki akun?</span>
+        </div>
+
+        <ion-button expand="block" fill="outline" class="warunk-btn-outline" routerLink="/register">
+          <i class="fa-solid fa-user-plus btn-icon"></i>
+          Daftar Akun Baru
+        </ion-button>
       </ion-card-content>
     </ion-card>
+
+    <div class="feature-strip">
+      <div><i class="fa-solid fa-truck-fast"></i><span>Antar Cepat</span></div>
+      <div><i class="fa-solid fa-qrcode"></i><span>QRIS &amp; COD</span></div>
+      <div><i class="fa-solid fa-tags"></i><span>Harga Grosir</span></div>
+    </div>
   </div>
 </ion-content>

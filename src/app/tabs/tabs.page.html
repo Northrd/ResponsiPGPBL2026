@@ -1,28 +1,34 @@
 <ion-tabs>
-
-  <ion-tab-bar slot="bottom" [translucent]="true">
-
-    <ion-tab-button tab="tab1" href="/tabs/tab1">
-      <ion-icon name="person-circle"></ion-icon>
-      <ion-label>Profile</ion-label>
+  <ion-tab-bar slot="bottom" class="warunk-tab-bar">
+    <ion-tab-button tab="home" href="/tabs/home">
+      <i class="fa-solid fa-house tab-fa-icon"></i>
+      <ion-label>Home</ion-label>
     </ion-tab-button>
 
-    <ion-tab-button tab="tab2" href="/tabs/tab2">
-      <ion-icon name="library"></ion-icon>
-      <ion-label>Schedule</ion-label>
+    <ion-tab-button tab="catalog" href="/tabs/catalog">
+      <i class="fa-solid fa-grip tab-fa-icon"></i>
+      <ion-label>Catalog</ion-label>
     </ion-tab-button>
 
-    <ion-tab-button tab="tab3" href="/tabs/tab3">
-      <ion-icon name="add"></ion-icon>
-      <ion-label>Add Course</ion-label>
+    <ion-tab-button tab="wishlist" href="/tabs/wishlist">
+      <div class="tab-icon-wrap">
+        <i class="fa-solid fa-heart tab-fa-icon"></i>
+        <ion-badge *ngIf="wishlistCount > 0" class="tab-badge soft">{{ wishlistCount }}</ion-badge>
+      </div>
+      <ion-label>Wishlist</ion-label>
     </ion-tab-button>
 
-    <ion-tab-button tab="maps" href="/tabs/maps">
-    <ion-icon aria-hidden="true" name="map-outline"></ion-icon>
-    <ion-label>Maps</ion-label>
-  </ion-tab-button>
+    <ion-tab-button tab="cart" href="/tabs/cart">
+      <div class="tab-icon-wrap">
+        <i class="fa-solid fa-cart-shopping tab-fa-icon"></i>
+        <ion-badge *ngIf="cartCount > 0" class="tab-badge">{{ cartCount }}</ion-badge>
+      </div>
+      <ion-label>Keranjang</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="profile" href="/tabs/profile">
+      <i class="fa-solid fa-user tab-fa-icon"></i>
+      <ion-label>Profil</ion-label>
+    </ion-tab-button>
   </ion-tab-bar>
-
-
-
 </ion-tabs>

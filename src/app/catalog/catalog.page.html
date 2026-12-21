@@ -1,0 +1,201 @@
+<ion-header class="warunk-header ion-no-border">
+  <ion-toolbar>
+    <ion-title>Catalog</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="openSortSheet()" aria-label="Urutkan">
+        <i class="fa-solid fa-sliders filter-ico"></i>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+
+  <div class="catalog-top">
+    <div class="search-row">
+      <ion-searchbar
+        class="warunk-searchbar flex-1"
+        placeholder="Cari beras, minyak, sembako..."
+        [(ngModel)]="searchQuery"
+        (ionInput)="applyFilter()"
+        (ionClear)="searchQuery = ''; applyFilter()"
+      ></ion-searchbar>
+      <button class="sort-btn" (click)="openSortSheet()" aria-label="Filter Urutkan">
+        <i class="fa-solid fa-arrow-up-wide-short"></i>
+      </button>
+    </div>
+
+    <!-- Category Chips -->
+    <div class="chips-scroll no-scrollbar">
+      <button
+        class="cat-chip"
+        [class.active]="selectedCategory === 'all'"
+        (click)="selectCategory('all')"
+      >
+        Semua ({{ warunkService.products.length }})
+      </button>
+      <button
+        class="cat-chip"
+        *ngFor="let cat of categories"
+        [class.active]="selectedCategory === cat.id"
+        (click)="selectCategory(cat.id)"
+      >
+        <i [class]="cat.icon"></i>
+        {{ cat.shortName }}
+      </button>
+    </div>
+
+    <!-- Subcategory Chips -->
+    <div class="subchips-scroll no-scrollbar" *ngIf="availableSubcategories.length > 0">
+      <button
+        class="sub-chip"
+        [class.active]="selectedSubcategory === 'all'"
+        (click)="selectSubcategory('all')"
+      >
+        Semua Subkategori
+      </button>
+      <button
+        class="sub-chip"
+        *ngFor="let sub of availableSubcategories"
+        [class.active]="selectedSubcategory === sub"
+        (click)="selectSubcategory(sub)"
+      >
+        {{ sub }}
+      </button>
+    </div>
+  </div>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="catalog-content">
+  <div class="catalog-body">
+    <!-- Category Info Header -->
+    <div class="cat-banner" *ngIf="activeCategoryInfo as cat" [style.background]="cat.bgColor">
+      <div class="cb-icon" [style.color]="cat.color">
+        <i [class]="cat.icon"></i>
+      </div>
+      <div>
+        <strong>{{ cat.code }}. {{ cat.name }}</strong>
+        <p>{{ cat.description }}</p>
+      </div>
+    </div>
+
+    <div class="result-meta">
+      <span>Menampilkan <strong>{{ filteredProducts.length }}</strong> produk</span>
+      <span class="sort-pill" (click)="openSortSheet()">
+        <i class="fa-solid fa-sort"></i>
+        {{
+          sortBy === 'popular'
+            ? 'Terlaris'
+            : sortBy === 'price-asc'
+            ? 'Termurah'
+            : sortBy === 'price-desc'
+            ? 'Termahal'
+            : 'Nama A-Z'
+        }}
+      </span>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="product-grid" *ngIf="filteredProducts.length > 0; else emptyState">
+      <div class="product-card" *ngFor="let item of filteredProducts" (click)="openDetail(item)">
+        <div class="badge-tag" *ngIf="item.badge">{{ item.badge }}</div>
+        <button
+          class="wish-btn"
+          [class.active]="warunkService.isWishlisted(item.id)"
+          (click)="toggleWishlist(item, $event)"
+          aria-label="Simpan favorit"
+        >
+          <i [class]="warunkService.isWishlisted(item.id) ? 'fa-solid fa-heart' : 'fa-regular fa-heart'"></i>
+        </button>
+
+        <div
+          class="product-thumb card-thumb"
+          [style.background]="item.bgColor"
+          [style.color]="item.accentColor"
+        >
+          <i [class]="item.icon"></i>
+        </div>
+
+        <span class="sub-label">{{ item.subcategory }}</span>
+        <h4>{{ item.name }}</h4>
+        <p class="unit">{{ item.unit }}</p>
+
+        <div class="rating-row">
+          <i class="fa-solid fa-star"></i>
+          <span>{{ item.rating }}</span>
+          <span class="sold">• {{ item.sold }} terjual</span>
+        </div>
+
+        <div class="price-row">
+          <div>
+            <div class="price">{{ warunkService.formatRupiah(item.price) }}</div>
+            <div class="strike" *ngIf="item.originalPrice">
+              {{ warunkService.formatRupiah(item.originalPrice) }}
+            </div>
+          </div>
+          <button class="plus-btn" (click)="addToCart(item, $event)" aria-label="Tambah">
+            <ng-container *ngIf="warunkService.getItemQuantityInCart(item.id) as qty; else plusIcon">
+              <span class="qty-badge">{{ qty }}</span>
+            </ng-container>
+            <ng-template #plusIcon>
+              <i class="fa-solid fa-plus"></i>
+            </ng-template>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #emptyState>
+      <div class="warunk-empty">
+        <div class="empty-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+        <h3>Produk tidak ditemukan</h3>
+        <p>Coba gunakan kata kunci lain atau pilih kategori Semua.</p>
+        <ion-button class="warunk-btn" (click)="searchQuery = ''; selectCategory('all')">
+          Reset Pencarian
+        </ion-button>
+      </div>
+    </ng-template>
+  </div>
+
+  <!-- Product Detail Modal -->
+  <ion-modal [isOpen]="detailModalOpen" (didDismiss)="closeDetail()" [initialBreakpoint]="0.7" [breakpoints]="[0, 0.7, 0.92]">
+    <ng-template>
+      <ion-content class="detail-modal" *ngIf="selectedProduct as p">
+        <div class="detail-wrap">
+          <div class="detail-hero product-thumb" [style.background]="p.bgColor" [style.color]="p.accentColor">
+            <i [class]="p.icon"></i>
+            <span class="detail-badge" *ngIf="p.badge">{{ p.badge }}</span>
+          </div>
+
+          <div class="detail-head">
+            <div>
+              <span class="sub-pill">{{ p.subcategory }}</span>
+              <h2>{{ p.name }}</h2>
+              <p class="unit-text">{{ p.unit }} • Stok {{ p.stock }}</p>
+            </div>
+            <button
+              class="wish-big"
+              [class.active]="warunkService.isWishlisted(p.id)"
+              (click)="toggleWishlist(p)"
+            >
+              <i [class]="warunkService.isWishlisted(p.id) ? 'fa-solid fa-heart' : 'fa-regular fa-heart'"></i>
+            </button>
+          </div>
+
+          <div class="detail-price-box">
+            <span class="big-price">{{ warunkService.formatRupiah(p.price) }}</span>
+            <span class="old-price" *ngIf="p.originalPrice">{{ warunkService.formatRupiah(p.originalPrice) }}</span>
+            <span class="rating-pill"><i class="fa-solid fa-star"></i> {{ p.rating }} ({{ p.sold }} terjual)</span>
+          </div>
+
+          <div class="detail-desc">
+            <h5>Deskripsi Produk</h5>
+            <p>{{ p.description }}</p>
+          </div>
+
+          <ion-button expand="block" class="warunk-btn" (click)="addToCart(p); closeDetail()">
+            <i class="fa-solid fa-cart-plus" style="margin-right: 8px;"></i>
+            Tambah ke Keranjang
+          </ion-button>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-content>

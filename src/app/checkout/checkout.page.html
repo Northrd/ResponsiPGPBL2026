@@ -1,0 +1,156 @@
+<ion-header class="warunk-header ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/cart" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>Checkout</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="checkout-content">
+  <!-- Stepper 3 langkah seperti layar 6 di gambar -->
+  <div class="warunk-stepper">
+    <div class="step done">
+      <div class="dot"><i class="fa-solid fa-check"></i></div>
+      <span>Keranjang</span>
+    </div>
+    <div class="line done"></div>
+    <div class="step active">
+      <div class="dot">2</div>
+      <span>Pengiriman</span>
+    </div>
+    <div class="line"></div>
+    <div class="step">
+      <div class="dot">3</div>
+      <span>Pembayaran</span>
+    </div>
+  </div>
+
+  <div class="checkout-container" *ngIf="items.length > 0; else noItems">
+    <!-- Alamat Pengiriman (dengan tombol pilih lokasi di Leaflet Map) -->
+    <div class="ck-card">
+      <div class="ck-head">
+        <h3><i class="fa-solid fa-location-dot"></i> Alamat Pengiriman</h3>
+        <button class="map-link-btn" (click)="openMapPicker()">
+          <i class="fa-solid fa-map-location-dot"></i> Pilih di Map
+        </button>
+      </div>
+
+      <div class="addr-box" (click)="openMapPicker()">
+        <div class="addr-info">
+
+          <strong>
+            {{ address.recipientName }} • {{ address.phone }}
+          </strong>
+
+          <p>{{ address.address }}</p>
+
+          <!-- Catatan Kurir -->
+          <div class="delivery-notes">
+            <i class="fa-solid fa-note-sticky"></i>
+
+            <div>
+              <small>Patokan / Catatan Kurir</small>
+
+              <p>
+                {{ address.notes || 'Belum ada catatan untuk kurir.' }}
+              </p>
+            </div>
+          </div>
+
+          <!-- Koordinat -->
+          <span class="coord-chip">
+            <i class="fa-solid fa-compass"></i>
+
+            {{ address.lat.toFixed(4) }},
+            {{ address.lng.toFixed(4) }}
+
+            <ng-container *ngIf="address.distanceKm">
+              • {{ address.distanceKm }} km dari Warunk
+            </ng-container>
+          </span>
+
+        </div>
+        <i class="fa-solid fa-chevron-right chev"></i>
+      </div>
+    </div>
+
+    <!-- Ringkasan Pesanan -->
+    <div class="ck-card">
+      <div class="ck-head">
+        <h3><i class="fa-solid fa-bag-shopping"></i> Ringkasan Pesanan ({{ items.length }} Produk)</h3>
+      </div>
+
+      <div class="order-row" *ngFor="let item of items">
+        <div class="or-left">
+          <span class="qty-x">{{ item.quantity }}×</span>
+          <div>
+            <strong>{{ item.product.name }}</strong>
+            <small>{{ item.product.unit }}</small>
+          </div>
+        </div>
+        <span class="or-price">{{ warunkService.formatRupiah(item.product.price * item.quantity) }}</span>
+      </div>
+    </div>
+
+    <!-- Opsi Pengiriman -->
+    <div class="ck-card">
+      <div class="ck-head">
+        <h3><i class="fa-solid fa-truck-fast"></i> Opsi Pengiriman</h3>
+      </div>
+
+      <div class="ship-list">
+        <button class="ship-opt" *ngFor="let opt of warunkService.shippingOptions"
+          [class.selected]="selectedShipping.id === opt.id" (click)="chooseShipping(opt)">
+          <div class="so-ico"><i [class]="opt.icon"></i></div>
+          <div class="so-info">
+            <strong>{{ opt.name }}</strong>
+            <small>{{ opt.description }} • {{ opt.etaText }}</small>
+          </div>
+          <span class="so-fee">{{ opt.fee === 0 ? 'Gratis' : warunkService.formatRupiah(opt.fee) }}</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Rincian Biaya -->
+    <div class="ck-card">
+      <div class="ck-head">
+        <h3><i class="fa-solid fa-receipt"></i> Rincian Biaya</h3>
+      </div>
+
+      <div class="cost-row">
+        <span>Subtotal Produk</span>
+        <span>{{ warunkService.formatRupiah(subtotal) }}</span>
+      </div>
+      <div class="cost-row">
+        <span>Ongkos Kirim ({{ selectedShipping.name }})</span>
+        <span>{{ shippingFee === 0 ? 'Gratis' : warunkService.formatRupiah(shippingFee) }}</span>
+      </div>
+      <div class="cost-row discount" *ngIf="discount > 0">
+        <span>Diskon Voucher ({{ selectedVoucher?.code }})</span>
+        <span>-{{ warunkService.formatRupiah(discount) }}</span>
+      </div>
+      <div class="cost-row total">
+        <span>Total Tagihan</span>
+        <strong>{{ warunkService.formatRupiah(total) }}</strong>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #noItems>
+    <div class="warunk-empty">
+      <div class="empty-icon"><i class="fa-solid fa-basket-shopping"></i></div>
+      <h3>Tidak ada produk dipilih</h3>
+      <p>Kembali ke keranjang dan pilih produk sembako yang ingin Anda checkout.</p>
+      <ion-button class="warunk-btn" routerLink="/tabs/cart">Kembali ke Keranjang</ion-button>
+    </div>
+  </ng-template>
+</ion-content>
+
+<ion-footer class="ck-footer ion-no-border" *ngIf="items.length > 0">
+  <div class="ck-footer-inner">
+    <ion-button expand="block" class="warunk-btn" (click)="goToPayment()">
+      Pilih Metode Pembayaran • {{ warunkService.formatRupiah(total) }}
+    </ion-button>
+  </div>
+</ion-footer>

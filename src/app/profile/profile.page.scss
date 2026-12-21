@@ -1,0 +1,361 @@
+.gear-ico {
+  font-size: 18px;
+  color: #5c554e;
+}
+
+.profile-content {
+  --background: #faf7f2;
+}
+
+.profile-container {
+  padding: 14px 16px 32px;
+  max-width: 520px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.profile-hero-card {
+  background: #ffffff;
+  border: 1px solid #efe7dc;
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: 0 4px 14px rgba(31, 36, 33, 0.05);
+
+  .hero-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+  }
+
+  .avatar {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f27532 0%, #cf4c14 100%);
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .hero-meta {
+    flex: 1;
+
+    h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: #1f2421;
+    }
+
+    .role {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: #767069;
+    }
+  }
+
+  .arrow {
+    color: #b8b0a6;
+    font-size: 13px;
+  }
+}
+
+.stats-pill {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #fff6ec;
+  border: 1px solid #fce2c8;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+
+  .stat {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    color: #463f38;
+
+    .gold {
+      color: #f59e0b;
+    }
+
+    .orange {
+      color: #e8642b;
+    }
+  }
+
+  .sep {
+    width: 1px;
+    height: 18px;
+    background: #f2d5b8;
+  }
+}
+
+.info-card {
+  background: #ffffff;
+  border: 1px solid #efe7dc;
+  border-radius: 18px;
+  padding: 14px 16px;
+  box-shadow: 0 3px 12px rgba(31, 36, 33, 0.04);
+
+  .info-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    color: #1f2421;
+
+    button {
+      border: none;
+      background: #fff3eb;
+      color: #e8642b;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+  }
+
+  .info-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    border-top: 1px solid #f4eee5;
+
+    &:first-of-type {
+      border-top: none;
+    }
+
+    i {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: #faf7f2;
+      color: #e8642b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    small {
+      display: block;
+      font-size: 11px;
+      color: #8b857e;
+    }
+
+    strong {
+      font-size: 13.5px;
+      color: #1f2421;
+    }
+  }
+}
+
+.menu-card {
+  background: #ffffff;
+  border: 1px solid #efe7dc;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(31, 36, 33, 0.04);
+}
+
+.menu-item {
+  width: 100%;
+  padding: 14px 16px;
+  border: none;
+  border-bottom: 1px solid #f4eee5;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  cursor: pointer;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  .m-ico {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: #fff3eb;
+    color: #e8642b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .m-label {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1f2421;
+  }
+
+  .m-badge {
+    background: #e8642b;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+
+  .chev {
+    color: #b8b0a6;
+    font-size: 12px;
+  }
+}
+
+.logout-btn {
+  --border-radius: 14px;
+  height: 46px;
+  font-weight: 700;
+  text-transform: none;
+}
+
+.modal-bg {
+  --background: #faf7f2;
+}
+
+.orders-wrap {
+  padding: 14px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.order-card {
+  background: #ffffff;
+  border: 1px solid #efe7dc;
+  border-radius: 16px;
+  padding: 14px;
+
+  .oc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    strong {
+      display: block;
+      font-size: 14px;
+      color: #1f2421;
+    }
+
+    small {
+      font-size: 11.5px;
+      color: #8b857e;
+    }
+  }
+
+  .status-chip {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #fff3eb;
+    color: #c94d18;
+
+    &.done {
+      background: #dcfce7;
+      color: #15803d;
+    }
+  }
+
+  .oc-items {
+    margin: 8px 0;
+    font-size: 12.5px;
+    color: #6b635b;
+  }
+
+  .oc-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 8px;
+    border-top: 1px solid #f4eee5;
+
+    .total {
+      font-size: 15px;
+      font-weight: 800;
+      color: #e8642b;
+    }
+
+    .track-btn {
+      border: none;
+      background: #e8642b;
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+  }
+}
+
+.edit-wrap {
+  padding: 16px;
+}
+
+.ef-group {
+  margin-bottom: 14px;
+
+  label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #463f38;
+    margin-bottom: 6px;
+  }
+
+  .ef-input {
+    background: #ffffff;
+    border: 1px solid #e9e0d4;
+    border-radius: 12px;
+    --padding-start: 12px;
+  }
+}
+
+/* Memperbaiki tampilan email agar tidak overflow */
+.info-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+
+  .info-details {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .email-value {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    line-height: 1.5;
+    font-size: 12.5px;
+  }
+}

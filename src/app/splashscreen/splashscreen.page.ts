@@ -1,4 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
+import { NavController } from '@ionic/angular';
+import { AuthService } from '../auth.service';
 
 @Component({
   selector: 'app-splashscreen',
@@ -7,13 +9,16 @@ import { Component, OnInit } from '@angular/core';
   standalone: false,
 })
 export class SplashscreenPage implements OnInit {
-
-  constructor() { }
+  private authService = inject(AuthService);
+  private navCtrl = inject(NavController);
 
   ngOnInit() {
     setTimeout(() => {
-      window.location.href = 'login';
-    }, 2000);
+      if (this.authService.isLoggedIn) {
+        this.navCtrl.navigateRoot('/tabs/home');
+      } else {
+        this.navCtrl.navigateRoot('/login');
+      }
+    }, 1500);
   }
-
 }
